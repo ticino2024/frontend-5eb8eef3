@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8000/api}
+      - VITE_APP_NAME=${VITE_APP_NAME:-Blog Platform}
+    depends_on:
+      - backend
+    networks:
+      - blog-network
+
+  backend:
+    # This assumes you have a backend service
+    # Update this to match your backend configuration
+    image: blog-backend:latest
+    ports:
+      - "8000:8000"
+    networks:
+      - blog-network
+
+networks:
+  blog-network:
+    driver: bridge
