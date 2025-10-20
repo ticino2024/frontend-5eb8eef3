@@ -3,22 +3,17 @@ import { AuthResponse, LoginCredentials, SignupCredentials, User } from '@/types
 
 export const authApi = {
   login: async (credentials: LoginCredentials): Promise<AuthResponse> => {
-    const formData = new FormData()
-    formData.append('username', credentials.email)
-    formData.append('password', credentials.password)
-    
-    const { data } = await api.post<AuthResponse>('/auth/login', formData, {
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
+    const { data } = await api.post<AuthResponse>('/auth/login', {
+      email: credentials.email,
+      password: credentials.password,
     })
     return data
   },
 
   signup: async (credentials: SignupCredentials): Promise<AuthResponse> => {
-    const { data } = await api.post<AuthResponse>('/auth/signup', {
+    const { data } = await api.post<AuthResponse>('/auth/register', {
       email: credentials.email,
-      username: credentials.username,
+      name: credentials.username,
       password: credentials.password,
     })
     return data

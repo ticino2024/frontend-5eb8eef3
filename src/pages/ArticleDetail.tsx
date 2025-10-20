@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { format } from 'date-fns'
 import ReactMarkdown from 'react-markdown'
 import { useArticle, useDeleteArticle } from '@/hooks/useArticles'
@@ -11,7 +11,6 @@ import { CommentSection } from '@/components/comments/CommentSection'
 
 export const ArticleDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const navigate = useNavigate()
   const { data: article, isLoading, error } = useArticle(id!)
   const deleteArticle = useDeleteArticle()
   const { user } = useAuthStore()

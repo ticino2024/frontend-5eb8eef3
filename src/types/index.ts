@@ -53,9 +53,16 @@ export interface ApiError {
 }
 
 export interface PaginatedResponse<T> {
-  items: T[]
+  data: T[]
   total: number
   page: number
-  per_page: number
+  size: number
   pages: number
+}
+
+export interface AgentMessage {
+  id: string
+  content: string
+  role: 'user' | 'agent'
+  timestamp: string
 }

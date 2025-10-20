@@ -3,7 +3,6 @@ import { format } from 'date-fns'
 import { Comment } from '@/types'
 import { useAuthStore } from '@/stores/authStore'
 import { useUpdateComment, useDeleteComment } from '@/hooks/useComments'
-import { Button } from '@/components/ui/Button'
 import { CommentForm } from './CommentForm'
 
 interface CommentItemProps {

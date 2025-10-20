@@ -29,7 +29,7 @@ export const MyArticles = () => {
           <Button>Write New Article</Button>
         </Link>
       </div>
-      {data?.items.length === 0 ? (
+      {data?.data.length === 0 ? (
         <EmptyState
           title="No articles yet"
           description="Start writing your first article"
@@ -40,7 +40,7 @@ export const MyArticles = () => {
           }
         />
       ) : (
-        <ArticleList articles={data?.items || []} />
+        <ArticleList articles={data?.data || []} />
       )}
     </div>
   )

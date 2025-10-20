@@ -1,5 +1,5 @@
 import { api } from '@/lib/axios'
-import { Comment } from '@/types'
+import { Comment, PaginatedResponse } from '@/types'
 
 export interface CreateCommentDto {
   content: string
@@ -11,8 +11,8 @@ export interface UpdateCommentDto {
 
 export const commentsApi = {
   getComments: async (articleId: string): Promise<Comment[]> => {
-    const { data } = await api.get<Comment[]>(`/articles/${articleId}/comments`)
-    return data
+    const { data } = await api.get<PaginatedResponse<Comment>>(`/articles/${articleId}/comments`)
+    return data.data  // Extract data array from pagination wrapper
   },
 
   createComment: async (articleId: string, comment: CreateCommentDto): Promise<Comment> => {

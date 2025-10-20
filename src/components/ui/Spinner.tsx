@@ -1,8 +1,19 @@
-export const Spinner = ({ className = 'h-8 w-8' }: { className?: string }) => {
+interface SpinnerProps {
+  className?: string
+  size?: 'sm' | 'md' | 'lg'
+}
+
+export const Spinner = ({ className, size = 'md' }: SpinnerProps) => {
+  const sizeClasses = {
+    sm: 'h-4 w-4',
+    md: 'h-8 w-8',
+    lg: 'h-12 w-12',
+  }
+
   return (
     <div className="flex justify-center items-center">
       <svg
-        className={`animate-spin text-primary-600 ${className}`}
+        className={`animate-spin text-primary-600 ${sizeClasses[size]} ${className || ''}`}
         viewBox="0 0 24 24"
       >
         <circle

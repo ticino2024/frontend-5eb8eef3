@@ -12,6 +12,7 @@ import { MyArticles } from '@/pages/MyArticles'
 import { CreateArticle } from '@/pages/CreateArticle'
 import { EditArticle } from '@/pages/EditArticle'
 import { ArticleDetail } from '@/pages/ArticleDetail'
+import { Chat } from '@/pages/Chat'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/chat" element={<Chat />} />
               <Route
                 path="/my-articles"
                 element={

@@ -17,7 +17,7 @@ export interface UpdateArticleDto {
 
 export interface GetArticlesParams {
   page?: number
-  per_page?: number
+  size?: number
   published?: boolean
   author_id?: string
 }

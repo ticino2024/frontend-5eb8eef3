@@ -4,7 +4,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { ErrorMessage } from '@/components/ui/ErrorMessage'
 
 export const Home = () => {
-  const { data, isLoading, error } = useArticles({ published: true })
+  const { data, isLoading, error } = useArticles({ published: true, size: 50 })
 
   if (isLoading) {
     return (
@@ -28,7 +28,7 @@ export const Home = () => {
           Discover and share amazing articles from our community
         </p>
       </div>
-      <ArticleList articles={data?.items || []} />
+      <ArticleList articles={data?.data || []} />
     </div>
   )
 }
